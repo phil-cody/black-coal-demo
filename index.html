@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Концепт сайта-каталога BLACK COAL: электроинструмент, подбор магазина, сервис и кабинет партнёра.">
+  <title>BLACK COAL — инструмент для дела</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <div class="demo-bar"><div class="container demo-inner"><span>Прототип · товары и изображения — примеры. Формы, кабинет и редактор работают локально, без отправки данных.</span><button id="open-admin" class="demo-action">Редактор каталога</button></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="BLACK COAL — на главную"><img src="assets/mark.svg" width="36" height="42" alt=""><span>BLACK<br>COAL</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span></span><span></span></button>
+      <nav id="main-nav" aria-label="Основная навигация"><a href="#catalog">Каталог</a><a href="#where">Где купить</a><a href="#service">Сервис</a><a href="#news">Новости</a></nav>
+      <button class="partner-button" data-action="portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg><span>Оптовый ЛК</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/hero.jpg" alt="Чёрно-жёлтый шуруповёрт на рабочем столе" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="eyebrow"><span></span>ЭЛЕКТРОИНСТРУМЕНТ BLACK COAL</div>
+        <h1 id="hero-title">СОЗДАН<br>ДЛЯ <em>ДЕЛА.</em></h1>
+        <p>Для мастерской. Для стройки.<br>Для того, что вы задумали.</p>
+        <div class="hero-actions"><a class="button yellow" href="#catalog">Выбрать инструмент</a><a class="hero-link" href="#where">Где купить</a></div>
+      </div>
+      <div class="hero-bottom container"><span>ИНСТРУМЕНТ В ЦЕНТРЕ РАБОТЫ</span><span class="hero-line"></span><span>BLACK COAL</span></div>
+    </section>
+    <div class="principles"><div class="container principle-grid"><div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m16 2-10 14h8l-2 10L23 11h-8z"/></svg><span>Под ваши задачи</span></div><div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18v16H5zM10 9V4h8v5M5 15h18"/></svg><span>Каталог без лишнего</span></div><div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m22 3-5 5 3 3 5-5a8 8 0 0 1-10 10L6 25l-4-4 9-9A8 8 0 0 1 22 3Z"/></svg><span>Поддержка и сервис</span></div><div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V10l11-7 11 7v15zM8 25V14h12v11M10 7v5h8V7"/></svg><span>Партнёрская программа</span></div></div></div>
+    <section class="catalog section container" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><div class="eyebrow dark">КАТАЛОГ BLACK COAL</div><h2 id="catalog-title">НАЙДИТЕ СВОЙ<br>ИНСТРУМЕНТ.</h2></div><p>От первой идеи до последнего крепежа.<br>Выберите то, с чем удобнее работать.</p></div>
+      <div class="catalog-toolbar"><div class="filters" role="group" aria-label="Категория инструмента"><button class="filter active" data-filter="all" aria-pressed="true">Все инструменты</button><button class="filter" data-filter="drill" aria-pressed="false">Шуруповёрты</button><button class="filter" data-filter="grinder" aria-pressed="false">Болгарки</button><button class="filter" data-filter="hammer" aria-pressed="false">Перфораторы</button><button class="filter" data-filter="saw" aria-pressed="false">Пилы</button></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="sr-only">Поиск по каталогу</span><input id="search" type="search" placeholder="Найти инструмент" autocomplete="off"></label></div>
+      <div class="catalog-meta"><span id="result-count" aria-live="polite"></span><button id="reset-search" class="text-button" hidden>Сбросить поиск</button></div>
+      <div id="products" class="product-grid"></div>
+      <div id="empty" class="empty" hidden><h3>Ничего не нашлось</h3><p>Попробуйте другое название или выберите другую категорию.</p><button class="button black" id="reset-empty">Показать все инструменты</button></div>
+      <div class="catalog-more"><button class="button outline" id="show-more">Весь каталог <span id="more-count"></span></button></div>
+    </section>
+    <section id="where" class="where-section"><div class="container where-grid"><div><div class="eyebrow">ГДЕ КУПИТЬ</div><h2>БЛИЖЕ<br>К ВАШЕМУ ДЕЛУ.</h2><p>Расскажите, какой инструмент вы ищете.<br>Поможем подобрать магазин и уточнить наличие.</p></div><div class="where-form"><div class="segmented" role="group" aria-label="Способ покупки"><button class="active" data-buy="retail" aria-pressed="true">В розницу</button><button data-buy="wholesale" aria-pressed="false">Оптом</button></div><label for="city">Ваш город</label><select id="city"><option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option><option>Другой город</option></select><div id="buy-copy"><h3>Подберём магазин</h3><p>Уточните модель и удобный способ связи. Получите информацию о покупке у партнёров.</p></div><button id="buy-request" class="button yellow wide">Запросить наличие</button></div></div></section>
+    <section id="service" class="service-section container section"><div class="service-visual"><div class="service-symbol" aria-hidden="true"><svg viewBox="0 0 160 160"><path d="m128 18-30 30 16 16 29-29c12 40-27 67-56 49L39 132l-18-18 48-48c-17-29 10-67 59-48Z"/></svg></div><span class="service-word">В ДЕЛЕ.</span><span class="visual-caption">ПОДДЕРЖКА BLACK COAL</span></div><div class="service-copy"><div class="eyebrow dark">СЕРВИС И ПОДДЕРЖКА</div><h2>КОГДА НУЖНА<br>ПОМОЩЬ.</h2><p>Вопрос по инструменту, обслуживанию или ремонту? Начните с обращения в сервис.</p><div class="service-row"><span>Обслуживание и ремонт</span><span>01</span></div><div class="service-row"><span>Вопросы по эксплуатации</span><span>02</span></div><button class="button black" data-action="service">Обратиться в сервис</button></div></section>
+    <section id="news" class="news-section section container"><div class="section-heading compact"><div><div class="eyebrow dark">ПОЛЕЗНО ЗНАТЬ</div><h2>ОБ ИНСТРУМЕНТЕ<br>И РАБОТЕ.</h2></div><span class="section-aside">Выбор. Подготовка. Уход.</span></div><div class="news-grid"><button class="news-card" data-article="choose"><div class="news-image yellow-paper"><img src="assets/drill.svg" alt="" loading="lazy"><span>ВЫБОР</span></div><div class="news-caption"><span>ПОДБОР ИНСТРУМЕНТА</span><h3>С чего начать выбор шуруповёрта</h3><p>Задачи, хват и комплектация.</p></div></button><button class="news-card" data-article="start"><div class="news-image gray-paper"><img src="assets/grinder.svg" alt="" loading="lazy"><span>РАБОТА</span></div><div class="news-caption"><span>ПЕРЕД СТАРТОМ</span><h3>Подготовьте инструмент к работе</h3><p>Что проверить перед включением.</p></div></button><button class="news-card" data-article="care"><div class="news-image dark-paper"><img src="assets/hammer.svg" alt="" loading="lazy"><span>УХОД</span></div><div class="news-caption"><span>ЭКСПЛУАТАЦИЯ</span><h3>Уход начинается с инструкции</h3><p>Хранение и плановое обслуживание.</p></div></button></div></section>
+    <section class="partner-section"><div class="container partner-grid"><div><div class="eyebrow dark">ДЛЯ БИЗНЕСА</div><h2>СРАБОТАЕМСЯ.</h2><p>Развивайте ассортимент вместе с BLACK COAL.<br>Запросите условия и материалы для партнёров.</p></div><div class="partner-actions"><button class="button black" data-action="partner">Обсудить сотрудничество</button><button class="partner-text" data-action="portal">Открыть оптовый кабинет</button></div></div></section>
+  </main>
+  <footer><div class="container footer-top"><a class="brand" href="#" aria-label="BLACK COAL — наверх"><img src="assets/mark.svg" width="36" height="42" alt=""><span>BLACK<br>COAL</span></a><p>ИНСТРУМЕНТ.<br>ХАРАКТЕР.<br>ДЕЛО.</p><nav aria-label="Навигация в подвале"><a href="#catalog">Каталог</a><a href="#where">Где купить</a><a href="#service">Сервис</a><a href="#news">Новости</a></nav><button class="footer-contact" data-action="contact">Связаться с нами</button></div><div class="container footer-bottom"><span>© 2026 BLACK COAL</span><button id="privacy">Обработка данных</button><span>Электроинструмент</span></div></footer>
+  <dialog id="modal"><div class="modal-top"><span id="modal-label">BLACK COAL</span><button class="close" id="close-modal" aria-label="Закрыть окно">×</button></div><div id="modal-body"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
