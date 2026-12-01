@@ -3,23 +3,13 @@
   const $ = (q, root = document) => root.querySelector(q);
   const $$ = (q, root = document) => [...root.querySelectorAll(q)];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const categories = {drill:'Шуруповёрты',grinder:'Болгарки',hammer:'Перфораторы',saw:'Пилы'};
-  const initial = [
-    {id:'drill-cordless',name:'Аккумуляторный шуруповёрт',category:'drill',description:'Для сборки, монтажа и работы с крепежом.',type:'Аккумуляторный',image:'drill',visible:true},
-    {id:'grinder',name:'Углошлифовальная машина',category:'grinder',description:'Для задач по резке и обработке материалов.',type:'Сетевой',image:'grinder',visible:true},
-    {id:'hammer',name:'Сетевой перфоратор',category:'hammer',description:'Для сверления с ударом в ремонтных работах.',type:'Сетевой',image:'hammer',visible:true},
-    {id:'saw-circular',name:'Дисковая пила',category:'saw',description:'Для прямого распила заготовок в мастерской.',type:'Сетевой',image:'saw',visible:true},
-    {id:'drill-driver',name:'Дрель-шуруповёрт',category:'drill',description:'Для сверления и повседневных монтажных задач.',type:'Аккумуляторный',image:'drill',visible:true},
-    {id:'grinder-cordless',name:'Аккумуляторная болгарка',category:'grinder',description:'Для работы там, где важна свобода перемещения.',type:'Аккумуляторный',image:'grinder',visible:true},
-    {id:'hammer-compact',name:'Компактный перфоратор',category:'hammer',description:'Для монтажных и ремонтных задач.',type:'Сетевой',image:'hammer',visible:true},
-    {id:'saw-workshop',name:'Пила для мастерской',category:'saw',description:'Для подготовки деталей и работы с заготовками.',type:'Сетевой',image:'saw',visible:true}
-  ];
+  const catalog = window.BlackCoalCatalog;
+  const categories = catalog.categories;
   const storage = {
     get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { toast('Сохранение в браузере недоступно. Изменения останутся до закрытия страницы.'); return false; } }
   };
-  const stored = storage.get('black-coal-products-v1', null);
-  let products = Array.isArray(stored) && stored.every(p => p && typeof p.id==='string' && typeof p.name==='string' && p.category in categories && ['drill','grinder','hammer','saw'].includes(p.image)) ? stored : structuredClone(initial);
+  let products = catalog.read();
   let filter = 'all', query = '', expanded = false, buyMode = 'retail', lastFocus = null;
   let requests = storage.get('black-coal-requests-v1', []);
   if (!Array.isArray(requests)) requests = [];
@@ -78,19 +68,6 @@
     start:{title:'Подготовьте инструмент к работе',content:'<p>Перед использованием прочитайте руководство именно вашей модели. Инструкции производителя определяют допустимые режимы, оснастку и меры безопасности.</p><h3>Осмотрите инструмент</h3><p>Проверьте целостность корпуса, кабеля или аккумулятора. При повреждениях не используйте инструмент и обратитесь в сервис.</p><h3>Подготовьте рабочее место</h3><p>Используйте предусмотренные производителем средства защиты, закрепите заготовку и убедитесь, что условия работы соответствуют руководству. Заменяйте оснастку только при безопасно отключённом питании.</p>'},
     care:{title:'Уход начинается с инструкции',content:'<p>Порядок очистки, хранения и обслуживания зависит от модели. Начните с руководства производителя и соблюдайте указанные ограничения.</p><h3>Храните в подходящих условиях</h3><p>Берегите инструмент от влаги и повреждений. Температурные условия хранения аккумуляторов и зарядки уточняйте в документации.</p><h3>Не откладывайте диагностику</h3><p>Если появились необычные звуки, перегрев или повреждения, прекратите работу и обратитесь в сервис. Самостоятельная разборка может быть небезопасной.</p>'}
   };
-  function admin() {
-    open(`<h2 class="modal-title">Управление каталогом</h2><p class="modal-desc">Добавляйте, редактируйте и скрывайте товары. Изменения видны в каталоге и сохраняются в текущем браузере.</p><div class="admin-toolbar"><button class="button black" id="add-product">Добавить товар</button><button class="button outline" id="reset-products">Восстановить примеры</button></div><div class="admin-list">${products.map(p=>`<div class="admin-row"><div><p>${escape(p.name)}</p><small>${categories[p.category]} · ${p.visible?'Показан':'Скрыт'}</small></div><div class="admin-buttons"><button data-edit="${escape(p.id)}">Изменить</button><button data-toggle="${escape(p.id)}">${p.visible?'Скрыть':'Показать'}</button><button data-delete="${escape(p.id)}" aria-label="Удалить ${escape(p.name)}">Удалить</button></div></div>`).join('')}</div><p class="form-note">Это локальная демонстрация редактирования. Серверная CMS и разграничение доступа реализуются в рабочей версии.</p>`,'РЕДАКТОР КАТАЛОГА');
-    $('#add-product').onclick=()=>editProduct();$('#reset-products').onclick=()=>{products=structuredClone(initial);saveProducts();admin();toast('Примеры восстановлены');};
-    $$('[data-edit]',body).forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
-    $$('[data-toggle]',body).forEach(b=>b.onclick=()=>{const p=products.find(p=>p.id===b.dataset.toggle);p.visible=!p.visible;saveProducts();admin();});
-    $$('[data-delete]',body).forEach(b=>b.onclick=()=>{products=products.filter(p=>p.id!==b.dataset.delete);saveProducts();admin();toast('Товар удалён. Примеры можно восстановить.');});
-  }
-  function saveProducts(){storage.set('black-coal-products-v1',products);render();}
-  function editProduct(id) {
-    const p=products.find(p=>p.id===id)||{name:'',category:'drill',description:'',type:'Аккумуляторный',visible:true};
-    open(`<h2 class="modal-title">${id?'Редактировать товар':'Новый товар'}</h2><form id="edit-form"><div class="form-grid"><label class="field full">Название<input name="name" required maxlength="90" value="${escape(p.name)}"></label><label class="field">Категория<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p.category===k?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Питание<select name="type"><option ${p.type==='Аккумуляторный'?'selected':''}>Аккумуляторный</option><option ${p.type==='Сетевой'?'selected':''}>Сетевой</option></select></label><label class="field full">Описание<textarea name="description" required maxlength="500">${escape(p.description)}</textarea></label></div><label class="check"><input type="checkbox" name="visible" ${p.visible?'checked':''}><span>Показывать в каталоге</span></label><p class="form-note">Иллюстрация выбирается автоматически по категории.</p><div class="success-actions"><button class="button black" type="submit">Сохранить товар</button><button class="button outline" id="cancel-edit" type="button">Назад</button></div></form>`,'РЕДАКТОР КАТАЛОГА');
-    $('#cancel-edit').onclick=admin;$('#edit-form').onsubmit=e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const f=new FormData(e.currentTarget),name=String(f.get('name')).trim(),description=String(f.get('description')).trim();if(!name||!description){toast('Заполните название и описание');return;}const next={id:id||`item-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,name,description,category:f.get('category'),type:f.get('type'),image:f.get('category'),visible:f.has('visible')};if(id)products=products.map(q=>q.id===id?next:q);else products.unshift(next);saveProducts();admin();toast('Товар сохранён');};
-  }
   document.addEventListener('click',e=>{
     const product=e.target.closest('[data-product]');if(product){productDetail(product.dataset.product);return;}
     const action=e.target.closest('[data-action]');if(action){const kind=action.dataset.action;kind==='portal'?portal():requestForm(kind);return;}
@@ -99,10 +76,11 @@
   $$('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render();});
   $('#search').oninput=e=>{query=e.target.value.trim().toLowerCase();render();};$('#reset-search').onclick=resetSearch;$('#reset-empty').onclick=resetSearch;$('#show-more').onclick=()=>{expanded=true;render();};
   $$('[data-buy]').forEach(b=>b.onclick=()=>{buyMode=b.dataset.buy;$$('[data-buy]').forEach(q=>{const a=q.dataset.buy===buyMode;q.classList.toggle('active',a);q.setAttribute('aria-pressed',String(a));});$('#buy-copy').innerHTML=buyMode==='retail'?'<h3>Подберём магазин</h3><p>Уточните модель и удобный способ связи. Получите информацию о покупке у партнёров.</p>':'<h3>Обсудим поставку</h3><p>Расскажите о компании и нужном ассортименте. Запросите условия для партнёров.</p>';$('#buy-request').textContent=buyMode==='retail'?'Запросить наличие':'Запросить оптовые условия';});
-  $('#buy-request').onclick=()=>requestForm(buyMode==='retail'?'purchase':'wholesale');$('#open-admin').onclick=admin;
+  $('#buy-request').onclick=()=>requestForm(buyMode==='retail'?'purchase':'wholesale');
   $('#menu-toggle').onclick=()=>{const b=$('#menu-toggle'),isOpen=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!isOpen));b.setAttribute('aria-label',isOpen?'Открыть меню':'Закрыть меню');$('#main-nav').classList.toggle('is-open',!isOpen);};
   $$('#main-nav a').forEach(a=>a.onclick=()=>{$('#menu-toggle').setAttribute('aria-expanded','false');$('#menu-toggle').setAttribute('aria-label','Открыть меню');$('#main-nav').classList.remove('is-open');});
   $('#privacy').onclick=()=>open('<h2 class="modal-title">Обработка данных</h2><p class="modal-desc">В этом прототипе введённые обращения и изменения каталога сохраняются в localStorage вашего браузера. Данные не передаются менеджерам или на сервер сайта.</p><p class="modal-desc">Обращения можно удалить в разделе «Мои запросы». Каталог можно восстановить в редакторе. Полную политику обработки данных для рабочего сайта необходимо подготовить с реквизитами оператора и выбранными каналами отправки.</p><button class="button black" id="clear-all">Очистить локальные данные</button>','ДАННЫЕ В БРАУЗЕРЕ');
-  body.addEventListener('click',e=>{if(e.target.id==='clear-all'){requests=[];products=structuredClone(initial);try{localStorage.removeItem('black-coal-products-v1');localStorage.removeItem('black-coal-requests-v1');}catch{}render();close();toast('Локальные данные очищены');}});
+  body.addEventListener('click',e=>{if(e.target.id==='clear-all'){requests=[];products=catalog.defaults();try{localStorage.removeItem('black-coal-products-v1');localStorage.removeItem('black-coal-requests-v1');}catch{}render();close();toast('Локальные данные очищены');}});
+  catalog.subscribe(items=>{products=items;render();});
   render();
 })();

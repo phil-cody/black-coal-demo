@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#141414">
+  <title>Управление каталогом — BLACK COAL</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css?v=1">
+  <script defer src="catalog-store.js?v=1"></script>
+  <script defer src="admin.js?v=1"></script>
+</head>
+<body>
+  <a href="#admin-main" class="skip">К управлению товарами</a>
+  <div class="prototype-note"><span>Прототип · изменения сохраняются в этом браузере. Авторизации и серверной базы нет.</span><button id="reset-catalog">Восстановить примеры</button></div>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="BLACK COAL — на сайт"><img src="assets/mark.svg" alt="" width="34" height="42"><span>BLACK<br>COAL</span></a>
+      <div class="sidebar-label">ПАНЕЛЬ УПРАВЛЕНИЯ</div>
+      <nav aria-label="Панель управления"><a class="nav-item active" href="#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>Товары</a></nav>
+      <a class="view-site" href="index.html#catalog">Открыть сайт</a>
+      <span class="sidebar-footer">BLACK COAL</span>
+    </aside>
+    <main id="admin-main" class="admin-main" tabindex="-1"><div id="admin-content"></div></main>
+  </div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="confirm-content"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="button secondary">Отмена</button><button id="confirm-accept" class="button danger">Удалить</button></div></div></dialog>
+  <div id="admin-toast" class="toast" role="status" hidden><span id="toast-message"></span><button id="undo-delete" hidden>Отменить</button><button id="dismiss-toast" aria-label="Закрыть уведомление">×</button></div>
+</body>
+</html>
