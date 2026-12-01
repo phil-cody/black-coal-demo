@@ -20,7 +20,8 @@
     const all = products.filter(p => p.visible && (filter==='all'||p.category===filter) && `${p.name} ${p.description} ${categories[p.category]}`.toLowerCase().includes(query));
     const displayed = expanded || filter!=='all' || query ? all : all.slice(0,4);
     $('#result-count').textContent = `Показано ${displayed.length} из ${all.length}`;
-    $('#products').innerHTML = displayed.map(p => `<article class="product-card"><button class="product-image" data-product="${escape(p.id)}" aria-label="Подробнее: ${escape(p.name)}"><img src="assets/${p.image}.svg" alt="${escape(p.name)}" loading="lazy"></button><div class="product-content"><div class="product-category">${categories[p.category]}</div><h3>${escape(p.name)}</h3><p>${escape(p.description)}</p><div class="product-footer"><span>Цена по запросу</span><button class="product-detail" data-product="${escape(p.id)}" aria-label="Подробнее: ${escape(p.name)}">Подробнее</button></div></div></article>`).join('');
+    $('#products').innerHTML = displayed.map(p => `<article class="product-card"><button class="product-image" data-product="${escape(p.id)}" aria-label="Подробнее: ${escape(p.name)}"><img src="${escape(catalog.imageSource(p))}" data-photo="${escape(p.photo||'')}" alt="${escape(p.name)}" loading="lazy"></button><div class="product-content"><div class="product-category">${categories[p.category]}</div><h3>${escape(p.name)}</h3><p>${escape(p.description)}</p><div class="product-footer"><span>Цена по запросу</span><button class="product-detail" data-product="${escape(p.id)}" aria-label="Подробнее: ${escape(p.name)}">Подробнее</button></div></div></article>`).join('');
+    catalog.hydrateImages($('#products'));
     $('#empty').hidden = all.length > 0;
     $('#show-more').hidden = expanded || filter!=='all' || !!query || all.length<=4;
     $('#more-count').textContent = `(${all.length})`;
@@ -35,7 +36,8 @@
   modal.addEventListener('cancel',e=>{e.preventDefault();close();});
   function productDetail(id) {
     const p=products.find(p=>p.id===id); if(!p)return;
-    open(`<div class="detail-grid"><img src="assets/${p.image}.svg" alt="${escape(p.name)}"><div><div class="eyebrow dark">${categories[p.category]}</div><h3>${escape(p.name)}</h3><p>${escape(p.description)}</p><dl><div><dt>Тип питания</dt><dd>${escape(p.type)}</dd></div><div><dt>Стоимость</dt><dd>По запросу</dd></div></dl><button class="button yellow wide" id="detail-buy">Узнать, где купить</button></div></div>`,'КАТАЛОГ BLACK COAL');
+    open(`<div class="detail-grid"><img src="${escape(catalog.imageSource(p))}" data-photo="${escape(p.photo||'')}" alt="${escape(p.name)}"><div><div class="eyebrow dark">${categories[p.category]}</div><h3>${escape(p.name)}</h3><p>${escape(p.description)}</p><dl><div><dt>Тип питания</dt><dd>${escape(p.type)}</dd></div><div><dt>Стоимость</dt><dd>По запросу</dd></div></dl><button class="button yellow wide" id="detail-buy">Узнать, где купить</button></div></div>`,'КАТАЛОГ BLACK COAL');
+    catalog.hydrateImages(body);
     $('#detail-buy').onclick=()=>requestForm('purchase',p.name);
   }
   const formTitles={purchase:'Уточнить наличие',service:'Обратиться в сервис',partner:'Стать партнёром',contact:'Связаться с нами',wholesale:'Запрос для оптового отдела'};
